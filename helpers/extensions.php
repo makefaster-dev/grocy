@@ -249,9 +249,21 @@ function inline_asset(string $relativePath, string $urlBase = '')
 
 	if ($urlBase !== '')
 	{
-		// Make url(./...) references, which are relative to the asset's
+		// Make relative url(...) references, which are relative to the asset's
 		// original location, absolute so the asset can be inlined elsewhere
-		$content = preg_replace('/url\(\s*(["\']?)\.\//', 'url($1' . rtrim($urlBase, '/') . '/', $content);
+		$urlBase = rtrim($urlBase, '/');
+		$content = preg_replace_callback('/url\(\s*(["\']?)([^"\')]+)\1\s*\)/i', function ($matches) use ($urlBase)
+		{
+			$url = trim($matches[2]);
+
+			if (preg_match('/^(data:|https?:|\/\/|\/|#)/i', $url))
+			{
+				// Already absolute (or a fragment/data URI)
+				return $matches[0];
+			}
+
+			return 'url(' . $matches[1] . $urlBase . '/' . $url . $matches[1] . ')';
+		}, $content);
 	}
 
 	return $content;

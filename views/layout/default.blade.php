@@ -29,52 +29,37 @@
 	<style>{!! inline_asset('/packages/@fontsource/roboto/400.css', $U('/packages/@fontsource/roboto', true)) !!}</style>
 	<style>{!! inline_asset('/packages/@fontsource/roboto/500.css', $U('/packages/@fontsource/roboto', true)) !!}</style>
 	<style>{!! inline_asset('/packages/@fontsource/roboto/700.css', $U('/packages/@fontsource/roboto', true)) !!}</style>
-	<link href="{{ $U('/packages/bootstrap/dist/css/bootstrap.min.css?v=', true) }}{{ $version }}"
-		rel="stylesheet">
-	<link href="{{ $U('/packages/@fortawesome/fontawesome-free/css/fontawesome.min.css?v=', true) }}{{ $version }}"
-		rel="stylesheet">
-	<link href="{{ $U('/packages/@fortawesome/fontawesome-free/css/solid.min.css?v=', true) }}{{ $version }}"
-		rel="stylesheet">
-	<link href="{{ $U('/packages/toastr/build/toastr.min.css?v=', true) }}{{ $version }}"
-		rel="stylesheet">
+	<style>{!! inline_asset('/packages/bootstrap/dist/css/bootstrap.min.css', $U('/packages/bootstrap/dist/css', true)) !!}</style>
+	<style>{!! inline_asset('/packages/@fortawesome/fontawesome-free/css/fontawesome.min.css', $U('/packages/@fortawesome/fontawesome-free/css', true)) !!}</style>
+	<style>{!! inline_asset('/packages/@fortawesome/fontawesome-free/css/solid.min.css', $U('/packages/@fortawesome/fontawesome-free/css', true)) !!}</style>
+	<style>{!! inline_asset('/packages/toastr/build/toastr.min.css', $U('/packages/toastr/build', true)) !!}</style>
 
 	@if(in_array('bootstrap-combobox', $GROCY_REQUIRED_FRONTEND_PACKAGES))
-	<link href="{{ $U('/packages/@danielfarrell/bootstrap-combobox/css/bootstrap-combobox.css?v=', true) }}{{ $version }}"
-		rel="stylesheet">
+	<style>{!! inline_asset('/packages/@danielfarrell/bootstrap-combobox/css/bootstrap-combobox.css', $U('/packages/@danielfarrell/bootstrap-combobox/css', true)) !!}</style>
 	@endif
 	@if(in_array('bootstrap-select', $GROCY_REQUIRED_FRONTEND_PACKAGES))
-	<link href="{{ $U('/packages/bootstrap-select/dist/css/bootstrap-select.min.css?v=', true) }}{{ $version }}"
-		rel="stylesheet">
+	<style>{!! inline_asset('/packages/bootstrap-select/dist/css/bootstrap-select.min.css', $U('/packages/bootstrap-select/dist/css', true)) !!}</style>
 	@endif
 	@if(in_array('datatables', $GROCY_REQUIRED_FRONTEND_PACKAGES))
-	<link href="{{ $U('/packages/datatables.net-bs4/css/dataTables.bootstrap4.min.css?v=', true) }}{{ $version }}"
-		rel="stylesheet">
-	<link href="{{ $U('/packages/datatables.net-colreorder-bs4/css/colReorder.bootstrap4.min.css?v=', true) }}{{ $version }}"
-		rel="stylesheet">
-	<link href="{{ $U('/packages/datatables.net-rowgroup-bs4/css/rowGroup.bootstrap4.min.css?v=', true) }}{{ $version }}"
-		rel="stylesheet">
-	<link href="{{ $U('/packages/datatables.net-select-bs4/css/select.bootstrap4.min.css?v=', true) }}{{ $version }}"
-		rel="stylesheet">
+	<style>{!! inline_asset('/packages/datatables.net-bs4/css/dataTables.bootstrap4.min.css', $U('/packages/datatables.net-bs4/css', true)) !!}</style>
+	<style>{!! inline_asset('/packages/datatables.net-colreorder-bs4/css/colReorder.bootstrap4.min.css', $U('/packages/datatables.net-colreorder-bs4/css', true)) !!}</style>
+	<style>{!! inline_asset('/packages/datatables.net-rowgroup-bs4/css/rowGroup.bootstrap4.min.css', $U('/packages/datatables.net-rowgroup-bs4/css', true)) !!}</style>
+	<style>{!! inline_asset('/packages/datatables.net-select-bs4/css/select.bootstrap4.min.css', $U('/packages/datatables.net-select-bs4/css', true)) !!}</style>
 	@endif
 	@if(in_array('tempusdominus', $GROCY_REQUIRED_FRONTEND_PACKAGES))
-	<link href="{{ $U('/packages/tempusdominus-bootstrap-4/build/css/tempusdominus-bootstrap-4.min.css?v=', true) }}{{ $version }}"
-		rel="stylesheet">
+	<style>{!! inline_asset('/packages/tempusdominus-bootstrap-4/build/css/tempusdominus-bootstrap-4.min.css', $U('/packages/tempusdominus-bootstrap-4/build/css', true)) !!}</style>
 	@endif
 	@if(in_array('summernote', $GROCY_REQUIRED_FRONTEND_PACKAGES))
-	<link href="{{ $U('/packages/summernote/dist/summernote-bs4.css?v=', true) }}{{ $version }}"
-		rel="stylesheet">
+	<style>{!! inline_asset('/packages/summernote/dist/summernote-bs4.css', $U('/packages/summernote/dist', true)) !!}</style>
 	@endif
 	@if(in_array('animatecss', $GROCY_REQUIRED_FRONTEND_PACKAGES))
-	<link href="{{ $U('/packages/animate.css/animate.min.css?v=', true) }}{{ $version }}"
-		rel="stylesheet">
+	<style>{!! inline_asset('/packages/animate.css/animate.min.css', $U('/packages/animate.css', true)) !!}</style>
 	@endif
 	@if(in_array('fullcalendar', $GROCY_REQUIRED_FRONTEND_PACKAGES))
-	<link href="{{ $U('/packages/fullcalendar/dist/fullcalendar.min.css?v=', true) }}{{ $version }}"
-		rel="stylesheet">
+	<style>{!! inline_asset('/packages/fullcalendar/dist/fullcalendar.min.css', $U('/packages/fullcalendar/dist', true)) !!}</style>
 	@endif
 	@if(in_array('daterangepicker', $GROCY_REQUIRED_FRONTEND_PACKAGES))
-	<link href="{{ $U('/packages/daterangepicker/daterangepicker.css?v=', true) }}{{ $version }}"
-		rel="stylesheet">
+	<style>{!! inline_asset('/packages/daterangepicker/daterangepicker.css', $U('/packages/daterangepicker', true)) !!}</style>
 	@endif
 
 	<style>{!! inline_asset('/css/grocy_menu_layout.css') !!}</style>
