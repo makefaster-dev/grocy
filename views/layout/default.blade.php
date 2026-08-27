@@ -98,6 +98,7 @@
 		var Grocy = { };
 		Grocy.Components = { };
 		Grocy.Mode = '{{ GROCY_MODE }}';
+		Grocy.Version = '{{ $version }}';
 		Grocy.BaseUrl = '{{ $U('/') }}';
 		Grocy.CurrentUrlRelative = "/" + window.location.href.split('?')[0].replace(Grocy.BaseUrl, "");
 		Grocy.View = '{{ $viewName }}';

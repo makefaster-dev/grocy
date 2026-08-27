@@ -1,5 +1,3 @@
-@php require_frontend_packages(['chartjs']); @endphp
-
 @once
 @push('componentScripts')
 <script src="{{ $U('/viewjs/components/productcard.js', true) }}?v={{ $version }}"></script>

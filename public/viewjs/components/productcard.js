@@ -1,5 +1,43 @@
 Grocy.Components.ProductCard = {};
 
+// The price history chart is only visible once a product card was opened,
+// so the charting library is not loaded upfront on every page, but on demand here
+Grocy.Components.ProductCard.EnsureChartingLibraryLoaded = function(success)
+{
+	if (typeof Chart !== "undefined")
+	{
+		success();
+		return;
+	}
+
+	var scripts = [
+		'/packages/chart.js/dist/Chart.min.js',
+		'/packages/chartjs-plugin-colorschemes/dist/chartjs-plugin-colorschemes.min.js',
+		'/packages/chartjs-plugin-doughnutlabel/dist/chartjs-plugin-doughnutlabel.js',
+		'/packages/chartjs-plugin-piechart-outlabels/dist/chartjs-plugin-piechart-outlabels.min.js',
+		'/packages/chartjs-plugin-trendline/dist/chartjs-plugin-trendline.min.js'
+	];
+
+	var loadNext = function(index)
+	{
+		if (index >= scripts.length)
+		{
+			success();
+			return;
+		}
+
+		var scriptElement = document.createElement("script");
+		scriptElement.src = U(scripts[index] + "?v=" + Grocy.Version);
+		scriptElement.onload = function()
+		{
+			loadNext(index + 1);
+		};
+		document.body.appendChild(scriptElement);
+	};
+
+	loadNext(0);
+}
+
 Grocy.Components.ProductCard.Refresh = function(productId)
 {
 	Grocy.Api.Get('stock/products/' + productId,
@@ -137,6 +175,8 @@ Grocy.Components.ProductCard.Refresh = function(productId)
 							$("#productcard-product-price-history-chart").removeClass("d-none");
 							$("#productcard-no-price-data-hint").addClass("d-none");
 
+							Grocy.Components.ProductCard.EnsureChartingLibraryLoaded(function()
+							{
 							Grocy.Components.ProductCard.ReInitPriceHistoryChart();
 
 							var datasets = {};
@@ -198,6 +238,7 @@ Grocy.Components.ProductCard.Refresh = function(productId)
 							});
 
 							Grocy.Components.ProductCard.PriceHistoryChart.update();
+							});
 						}
 						else
 						{
