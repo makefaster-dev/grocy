@@ -150,7 +150,23 @@ class StockController extends BaseController
 			$where = '1=1';
 		}
 
+		// The header stock summary is rendered server side (same semantics as
+		// RefreshStatistics() in the corresponding view JS, which keeps it fresh)
+		$summaryProductCount = 0;
+		$summaryStockValue = 0;
+		foreach (StockService::GetInstance()->GetCurrentStock() as $currentStockEntry)
+		{
+			if (!boolval($currentStockEntry->product->hide_on_stock_overview))
+			{
+				$summaryProductCount++;
+			}
+
+			$summaryStockValue += floatval($currentStockEntry->value);
+		}
+
 		return $this->RenderPage($response, 'stockoverview', [
+			'summaryProductCount' => $summaryProductCount,
+			'summaryStockValue' => $summaryStockValue,
 			'currentStock' => $this->DB->uihelper_stock_current_overview()->where($where),
 			'locations' => $this->DB->locations()->where('active = 1')->orderBy('name', 'COLLATE NOCASE'),
 			'currentStockLocations' => StockService::GetInstance()->GetCurrentStockLocations(),
