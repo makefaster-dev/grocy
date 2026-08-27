@@ -89,6 +89,10 @@ class BaseController
 
 		$this->View->set('viewName', $viewName);
 
+		// A short freshness window so quick repeat navigations skip the
+		// document round trip, while reloads and anything older stay fresh
+		$response = $response->withHeader('Cache-Control', 'private, max-age=60');
+
 		return $this->View->Render($response, $viewName, $data);
 	}
 

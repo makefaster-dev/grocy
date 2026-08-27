@@ -243,6 +243,32 @@ function string_ends_with($haystack, $needle)
 	return (substr($haystack, -$length) === $needle);
 }
 
+function inline_asset(string $relativePath, string $urlBase = '')
+{
+	$content = file_get_contents(__DIR__ . '/../public/' . ltrim($relativePath, '/'));
+
+	if ($urlBase !== '')
+	{
+		// Make relative url(...) references, which are relative to the asset's
+		// original location, absolute so the asset can be inlined elsewhere
+		$urlBase = rtrim($urlBase, '/');
+		$content = preg_replace_callback('/url\(\s*(["\']?)([^"\')]+)\1\s*\)/i', function ($matches) use ($urlBase)
+		{
+			$url = trim($matches[2]);
+
+			if (preg_match('/^(data:|https?:|\/\/|\/|#)/i', $url))
+			{
+				// Already absolute (or a fragment/data URI)
+				return $matches[0];
+			}
+
+			return 'url(' . $matches[1] . $urlBase . '/' . $url . $matches[1] . ')';
+		}, $content);
+	}
+
+	return $content;
+}
+
 global $GROCY_REQUIRED_FRONTEND_PACKAGES;
 $GROCY_REQUIRED_FRONTEND_PACKAGES = [];
 function require_frontend_packages(array $packages)

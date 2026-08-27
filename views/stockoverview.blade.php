@@ -17,7 +17,7 @@
 			</h2>
 			<h2 class="mb-0 mr-auto order-3 order-md-1 width-xs-sm-100">
 				<span id="info-current-stock"
-					class="text-muted small"></span>
+					class="text-muted small">@if(!GROCY_FEATURE_FLAG_STOCK_PRICE_TRACKING){{ $__n($summaryProductCount, '%s Product', '%s Products') }}@else{{ $__n($summaryProductCount, '%s Product', '%s Products') }}, {{ $__t('%s total value', (new \NumberFormatter(str_replace('_', '-', GROCY_DEFAULT_LOCALE), \NumberFormatter::CURRENCY))->formatCurrency($summaryStockValue, GROCY_CURRENCY)) }}@endif</span>
 			</h2>
 			<button class="btn btn-outline-dark d-md-none mt-2 float-right order-1 order-md-3"
 				type="button"
