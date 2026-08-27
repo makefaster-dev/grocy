@@ -24,12 +24,11 @@
 
 	<title>@yield('title') | Grocy</title>
 
-	<link href="{{ $U('/packages/@fontsource/roboto/400.css?v=', true) }}{{ $version }}"
-		rel="stylesheet">
-	<link href="{{ $U('/packages/@fontsource/roboto/500.css?v=', true) }}{{ $version }}"
-		rel="stylesheet">
-	<link href="{{ $U('/packages/@fontsource/roboto/700.css?v=', true) }}{{ $version }}"
-		rel="stylesheet">
+	{{-- The small shared stylesheets are inlined so first paint does not wait
+	on their round trips and the font files are discovered right away --}}
+	<style>{!! inline_asset('/packages/@fontsource/roboto/400.css', $U('/packages/@fontsource/roboto', true)) !!}</style>
+	<style>{!! inline_asset('/packages/@fontsource/roboto/500.css', $U('/packages/@fontsource/roboto', true)) !!}</style>
+	<style>{!! inline_asset('/packages/@fontsource/roboto/700.css', $U('/packages/@fontsource/roboto', true)) !!}</style>
 	<link href="{{ $U('/packages/bootstrap/dist/css/bootstrap.min.css?v=', true) }}{{ $version }}"
 		rel="stylesheet">
 	<link href="{{ $U('/packages/@fortawesome/fontawesome-free/css/fontawesome.min.css?v=', true) }}{{ $version }}"
@@ -78,10 +77,8 @@
 		rel="stylesheet">
 	@endif
 
-	<link href="{{ $U('/css/grocy_menu_layout.css?v=', true) }}{{ $version }}"
-		rel="stylesheet">
-	<link href="{{ $U('/css/grocy.css?v=', true) }}{{ $version }}"
-		rel="stylesheet">
+	<style>{!! inline_asset('/css/grocy_menu_layout.css') !!}</style>
+	<style>{!! inline_asset('/css/grocy.css') !!}</style>
 
 	@if(boolval($userSettings['night_mode_enabled_internal']))
 	<link id="night-mode-stylesheet"
